@@ -3,6 +3,8 @@ function T = Twist_to_Pose(omega, v, varargin)
 %   T = TWIST_TO_POSE(omega, v) computes expm([skew(omega), v; 0 0 0 0]).
 %   T = TWIST_TO_POSE(S, theta, ~) computes expm([skew(w), v_bar; 0 0 0 0]*theta)
 %   for a 6x1 screw vector S = [w; v_bar] and scalar/symbolic angle theta.
+%   T = TWIST_TO_POSE(S, theta) does the same when S is 6x1 and theta scalar.
+%   The optional third argument is ignored (kept for backward compatibility).
 
 if nargin < 3 && ~(numel(omega) == 6 && isscalar(v))
     w_vec = omega(:);

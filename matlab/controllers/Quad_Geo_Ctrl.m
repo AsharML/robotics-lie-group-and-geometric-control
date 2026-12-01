@@ -2,13 +2,20 @@ function [f_d, tau] = Quad_Geo_Ctrl(kP, kV, kR, kW, p_ref, p, v, m, R, t, psi_re
 %QUAD_GEO_CTRL Geometric tracking controller on SE(3) for quadrotor UAV (Lee et al., 2010).
 g = 9.81;
 
-p_ref_d = [ (2 * pi / 5) * cos(pi * t / 5);
-            (pi / 5) * cos(2 * pi * t / 5);
-           -(pi / 5) * cos(pi * t / 5)];
+% Figure-8 parameters. These must match the path_gen inputs used in
+% quadcopter_simulink_D.slx; the feedforward terms below are derived from them.
+l_M = 2; l_m = 1; h = 2; t_c = 10;
+w1 = 2 * pi / t_c;   % N and D frequency
+w2 = 4 * pi / t_c;   % E frequency
 
-p_ref_d2 = [-(2 / 25) * (pi^2) * sin(pi * t / 5);
-            -(2 / 25) * (pi^2) * sin(2 * pi * t / 5);
-             (1 / 25) * (pi^2) * sin(pi * t / 5)];
+% Analytic 1st and 2nd derivatives of path_gen(l_M, l_m, h, t_c, t)
+p_ref_d = [ l_M * w1 * cos(w1 * t);
+           (l_m / 2) * w2 * cos(w2 * t);
+           -(h / 2) * w1 * cos(w1 * t)];
+
+p_ref_d2 = [-l_M * w1^2 * sin(w1 * t);
+            -(l_m / 2) * w2^2 * sin(w2 * t);
+             (h / 2) * w1^2 * sin(w1 * t)];
 
 e3 = [0; 0; 1];
 

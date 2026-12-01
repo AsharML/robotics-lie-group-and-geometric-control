@@ -24,10 +24,10 @@ a4 = [0; 0; -1];
 p4 = [L2; L1; 0];
 E4 = [a4; -cross(a4, p4)];                       % Revolute about -z at (L2, L1, 0)
 
-Ex1 = Twist_to_Pose(E1, theta1, 1);
-Ex2 = Twist_to_Pose(E2, theta2, 2);
-Ex3 = Twist_to_Pose(E3, theta3, 3);
-Ex4 = Twist_to_Pose(E4, theta4, 4);
+Ex1 = Twist_to_Pose(E1, theta1);
+Ex2 = Twist_to_Pose(E2, theta2);
+Ex3 = Twist_to_Pose(E3, theta3);
+Ex4 = Twist_to_Pose(E4, theta4);
 
 T_sbf = Ex1 * Ex2 * Ex3 * Ex4 * T_sb0;
 

@@ -2,7 +2,7 @@ function R_combined = euler_R_ZYZ(alpha, beta, gamma, ang)
 %EULER_R_ZYZ Convert ZYZ Euler angles (alpha, beta, gamma) to SO(3).
 %   R_combined = EULER_R_ZYZ(alpha, beta, gamma, ang) returns Rz(alpha)*Ry(beta)*Rz(gamma).
 %   Pass ang = 'd' for degrees or 'r' (default) for radians.
-if nargin >= 4 && ang == 'd'
+if nargin >= 4 && any(strcmpi(ang, {'d', 'deg', 'degree', 'degrees'}))
     alpha = alpha * pi / 180;
     beta = beta * pi / 180;
     gamma = gamma * pi / 180;

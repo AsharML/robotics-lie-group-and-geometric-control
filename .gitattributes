@@ -1,0 +1,10 @@
+# Treat MATLAB/Simulink binaries and media as binary (no diff/merge, no EOL changes)
+*.slx binary
+*.mlx binary
+*.mat binary
+*.stl binary
+*.png binary
+*.pdf binary
+
+# Keep MATLAB source line endings as committed
+*.m text eol=crlf

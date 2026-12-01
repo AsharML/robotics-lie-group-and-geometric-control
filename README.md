@@ -23,7 +23,7 @@ $$\dot{x} = v\cos\theta, \qquad \dot{y} = v\sin\theta, \qquad \dot{\theta} = \fr
 
 | Heading Limit Cycle ($k_v = 2.0, k_\gamma = 1.8$) | Nonlinear Full-Pose Stabilization to $(5, 8, 0)$ |
 | :---: | :---: |
-| ![Kinematic Car Limit Cycle](assets/K_lin_LimC_Y%20vs%20X.png) | ![Kinematic Car Nonlinear Pose](assets/K_Nonlin_comb1.png) |
+| ![Kinematic Car Limit Cycle](assets/K_lin_LimC_YvsX.png) | ![Kinematic Car Nonlinear Pose](assets/K_Nonlin_comb1.png) |
 
 ---
 

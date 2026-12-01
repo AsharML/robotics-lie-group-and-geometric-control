@@ -40,7 +40,7 @@ if savePlots
     xlabel('X (m)'); ylabel('Y (m)');
     title('Y vs X (Limit Cycle, k_y = 1.8, k_v = 2.0)');
     legend('Y vs X'); grid on;
-    saveas(gcf, fullfile(outDir, 'K_lin_LimC_Y vs X.png'));
+    saveas(gcf, fullfile(outDir, 'K_lin_LimC_YvsX.png'));
     close(gcf);
 end
 
