@@ -1,0 +1,10 @@
+# Simulink / MATLAB build caches and temporary files
+slprj/
+*.slxc
+*.asv
+*.autosave
+*.slx.r20*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
